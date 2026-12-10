@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamnwebbBot</title>
+<style>
+  body { font: 17px/1.55 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1b1b1b; }
+  code, pre { font: 15px ui-monospace, monospace; background: #f2f2f2; }
+  code { padding: 0 .2em; }
+  pre { padding: .6rem .8rem; overflow-x: auto; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>HamnwebbBot</h1>
+<p>
+  <code>HamnwebbBot/0.1 (+https://mevoc.github.io/bot)</code> is the renderer of
+  <strong>Hamnwebb</strong> (a working name), an experimental game that turns a web page into a
+  playable 2D level: the page's layout becomes terrain, its headings, images and links become
+  towns, mountains and harbours.
+</p>
+
+<h2>What it fetches and keeps</h2>
+<ul>
+  <li>It renders one page at a time in a headless browser, as a visitor would, and measures its
+    layout. It does not follow links on its own.</li>
+  <li>It keeps only geometry (boxes on the page), short labels of headings and links (at most
+    30 characters) and the links' targets. It does not keep the page's text, HTML, images or
+    any other content; the HTML is deleted as soon as the level exists.</li>
+  <li>It is not a search engine, an archive, a proxy or a reader.</li>
+  <li>For now it is in testing and runs rarely, against a small list of Wikipedia articles.</li>
+</ul>
+
+<h2>How to opt out</h2>
+<p>Each of these makes HamnwebbBot leave a page alone. They are checked before the page itself
+is fetched, and again on every redirect:</p>
+<ul>
+  <li><strong>robots.txt</strong>, with the user-agent token <code>HamnwebbBot</code> (or the
+    <code>*</code> group if there is none):
+<pre>User-agent: HamnwebbBot
+Disallow: /</pre></li>
+  <li><strong>TDMRep</strong> (W3C Text and Data Mining Reservation Protocol):
+    <code>/.well-known/tdmrep.json</code>, the <code>tdm-reservation: 1</code> HTTP header, or
+    <code>&lt;meta name="tdm-reservation" content="1"&gt;</code> in the page.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions, problems or opt-out requests:
+  <a href="https://github.com/mevoc/mevoc.github.io/issues">open an issue</a> on this site's
+  repository.
+</p>
+</body>
+</html>
