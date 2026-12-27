@@ -25,12 +25,16 @@
 <h2>What it fetches and keeps</h2>
 <ul>
   <li>It renders one page at a time in a headless browser, as a visitor would, and measures its
-    layout. It does not follow links on its own.</li>
+    layout. It does not follow links on its own: a page is fetched because it is on a fixed test
+    list, or because someone testing the game chose its link to play it next. At most ten pages a
+    minute per site.</li>
   <li>It keeps only geometry (boxes on the page), short labels of headings and links (at most
     30 characters) and the links' targets. It does not keep the page's text, HTML, images or
     any other content; the HTML is deleted as soon as the level exists.</li>
   <li>It is not a search engine, an archive, a proxy or a reader.</li>
-  <li>For now it is in testing and runs rarely, against a small list of Wikipedia articles.</li>
+  <li>For now it is in private testing and runs rarely. The test lists are 200 Wikipedia articles
+    and about fifty front pages of other well-known sites and small shops, each fetched once per
+    test run.</li>
 </ul>
 
 <h2>How to opt out</h2>
